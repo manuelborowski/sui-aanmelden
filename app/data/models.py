@@ -1,5 +1,6 @@
 from app import log, db
 from flask_login import UserMixin
+from sqlalchemy import false
 from werkzeug.security import generate_password_hash, check_password_hash
 import json
 from babel.dates import get_day_names, get_month_names
@@ -66,6 +67,8 @@ class User(UserMixin, db.Model):
     level = db.Column(db.Integer)
     user_type = db.Column(db.String(256))
     last_login = db.Column(db.DateTime())
+    # if set, the user may access the site from a public ip address
+    remote = db.Column(db.Boolean, nullable=False, default=False, server_default=false())
 
     @property
     def is_local(self):
@@ -117,7 +120,7 @@ class User(UserMixin, db.Model):
                 'first_name': self.first_name,
                 'last_name': self.last_name,
                 'level': User.LEVEL.i2s(self.level), 'user_type': self.user_type, 'last_login': self.last_login,
-                'chbx': ''}
+                'remote': self.remote, 'chbx': ''}
 
 
 field_of_study_to_dutch = msettings.get_translations('field_of_study')

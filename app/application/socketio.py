@@ -1,6 +1,7 @@
 from flask import request
 from flask_socketio import emit, join_room, leave_room, close_room
 from app import socketio
+from app.private_access import is_access_allowed
 import json
 
 socketio_cbs = {}
@@ -39,7 +40,8 @@ def disconnect_socket():
 
 @socketio.event
 def connect():
-    pass
+    # returning False refuses the connection
+    return is_access_allowed()
 
 
 @socketio.event

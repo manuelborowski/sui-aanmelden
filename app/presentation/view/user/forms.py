@@ -13,6 +13,7 @@ class EditForm(Form):
     email = StringField('Email')
     level = SelectField('Niveau', validators=[DataRequired()], choices=User.get_zipped_levels())
     user_type = SelectField('Type', validators=[DataRequired()], choices=User.get_zipped_types())
+    remote = BooleanField('Toegang van buitenaf')
 
     change_password=SelectField('Paswoord aanpassen', choices=[('False', 'Neen'), ('True', 'Ja')])
     password = PasswordField('Paswoord')
@@ -53,4 +54,5 @@ class ViewForm(Form):
     email = StringField('Email', render_kw={'disabled': ''})
     level = SelectField('Niveau', render_kw={'disabled': ''}, choices=User.get_zipped_levels())
     user_type = SelectField('Type', render_kw={'disabled': ''}, choices=User.get_zipped_types())
+    remote = BooleanField('Toegang van buitenaf', render_kw={'disabled': ''})
 

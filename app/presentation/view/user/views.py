@@ -70,7 +70,8 @@ def item_add(done=False):
                 else:
                     password = ''
                 user = User(email=form.email.data,username=form.username.data,first_name=form.first_name.data,last_name=form.last_name.data,
-                            password=password,level=form.level.data,user_type=form.user_type.data)
+                            password=password,level=form.level.data,user_type=form.user_type.data,
+                            remote=form.remote.data)
                 db.session.add(user)
                 db.session.commit()
                 log.info('add: {}'.format(user.log()))
